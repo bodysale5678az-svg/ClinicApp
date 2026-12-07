@@ -1,6 +1,7 @@
 // Captures the screenshots the documentation points at.
 // Usage:  node tools/capture-docs.mjs <email> <password>
-// Requires the app on http://localhost:5177 and Playwright's chromium.
+// Requires the app on http://localhost:5177 and Playwright.
+// Uses the installed Chrome channel first, so no 150 MB browser download is needed.
 
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
@@ -24,17 +25,22 @@ const sizes = [
 
 await mkdir(out, { recursive: true });
 
-const browser = await chromium.launch();
+let browser;
+try {
+  browser = await chromium.launch({ channel: 'chrome' });
+} catch {
+  browser = await chromium.launch();
+}
 
 for (const { tag, viewport } of sizes) {
   const context = await browser.newContext({ viewport, locale: 'ar-EG' });
   const page = await context.newPage();
 
   await page.goto(`${base}/Account/Login`, { waitUntil: 'networkidle' });
-  await page.screenshot({ path: join(out, `s1-login-${tag}.png`), fullPage: false });
+  await page.screenshot({ path: join(out, `s1-login-${tag}.png`) });
 
-  await page.fill('input[name="email"], #email, input[type="email"]', email);
-  await page.fill('input[name="password"], #password, input[type="password"]', password);
+  await page.fill('#email', email);
+  await page.fill('#password', password);
   await Promise.all([page.waitForLoadState('networkidle'), page.click('button[type="submit"]')]);
 
   const pages = [
@@ -48,9 +54,9 @@ for (const { tag, viewport } of sizes) {
   ];
 
   for (const [name, path] of pages) {
-    await page.goto(base + path, { waitUntil: 'networkidle' });
+    const response = await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.screenshot({ path: join(out, `${name}-${tag}.png`), fullPage: true });
-    console.log(`${name}-${tag}.png  ${page.url()}`);
+    console.log(`${name}-${tag}.png  ${response?.status()}  ${page.url()}`);
   }
 
   await context.close();

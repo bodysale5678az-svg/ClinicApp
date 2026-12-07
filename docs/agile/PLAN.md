@@ -112,10 +112,17 @@ Acceptance criteria are the executable definition of done. A story is only "done
 
 | | |
 |---|---|
-| **Goal** | Filtering, search, empty states, RTL on a phone. |
-| **Sprint backlog** | US-11, usability fixes from the Sprint 2 review |
+| **Goal** | Filtering, search, empty states, RTL on a phone, and the polish the screenshots exposed. |
+| **Sprint backlog** | US-11, usability fixes from the Sprint 2 review, `#P-1`, `#P-2` |
 | **Deliverables** | Filterable lists with URL state, empty-state copy, 360 px screenshots |
 | **DoD** | Screenshots at 1366 and 360 px in `agile/screenshots/`; no horizontal scroll on a phone. |
+
+**Polish items found by the baseline capture** (filed from `docs/agile/screenshots/README.md`):
+
+| # | Item | Where | Size |
+|---|---|---|---|
+| P-1 | Doctors table header reads `Specialization` in Latin script inside the Arabic page | `Views/Doctor/Index.cshtml` | S |
+| P-2 | `Doctor` form labels use `Specialization` as the display name (`[Display(Name = "Specialization")]`) | `Models/Doctor.cs` | S |
 
 ### Sprint 4 — "Safe enough to live on a clinic network" (2026-12-26 → 2027-01-01)
 

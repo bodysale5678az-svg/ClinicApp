@@ -156,7 +156,7 @@ Restoring onto a fresh instance and seeing today's appointments is a Sprint 4 de
 | Build | ✅ 0 warnings |
 | Tests | ✅ 30 / 30 |
 | Sprints 1–2 | Done |
-| Sprint 3 | In progress (filters, empty states, 360 px pass) |
+| **Sprint 3** | In progress (filters, empty states, 360 px pass) |
 | Sprint 4 | Planned (unique index on slot, password policy, Serilog, backup rehearsal) |
 
 The gaps are written down on purpose: `docs/testing/test-cases.md` §5 and `docs/SECURITY.md` §2. A project with no listed gaps has not been reviewed.
