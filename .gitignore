@@ -22,3 +22,6 @@ hospital/appsettings.*.Local.json
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Launcher log written by RUN.cmd — machine-specific paths, never commit
+run.log
