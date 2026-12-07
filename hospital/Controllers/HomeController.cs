@@ -8,12 +8,7 @@ using System.Diagnostics;
 namespace hospital.Controllers
 {
     [Authorize(Roles = RoleNames.Staff)]
-    /// <summary>
-/// The reception dashboard. Anonymous visitors are redirected to the public
-/// landing page instead of the login form, so opening the app never shows a
-/// dead end. The class carries [Authorize] so the dashboard itself stays closed.
-/// </summary>
-public class HomeController : Controller
+    public class HomeController : Controller
     {
         private readonly ApplicationDbContext _context;
 
