@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Database artefacts — never commit a .bak or a local .mdf
+*.bak
+*.mdf
+*.ldf
+*.db
+
+# Local configuration that may hold a real connection string or password
+hospital/appsettings.Local.json
+hospital/appsettings.*.Local.json
+.env
+*.pfx
+
+# OS noise
+.DS_Store
+Thumbs.db
