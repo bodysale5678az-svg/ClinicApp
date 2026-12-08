@@ -9,6 +9,9 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
+from pptx_diagrams import (use_case_slide, class_slide, activity_slide,
+                           sequence_slide, agile_evidence_slide)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ------------------------------------------------------------------ palette
@@ -260,10 +263,10 @@ for i, (code, name, body, color) in enumerate([
      "a completed one keeps it.", TEAL),
 ]):
     x = MARGIN + i * (hw + Inches(0.4))
-    box(s, x, Inches(4.3), hw, Inches(1.65), fill=WHITE, line=color, radius=0.04)
+    box(s, x, Inches(4.3), hw, Inches(1.28), fill=WHITE, line=color, radius=0.04)
     put(s, x + Inches(0.3), Inches(4.45), hw - Inches(0.6), Inches(0.28),
         f"{code}  ·  {name}", size=12.5, color=color, bold=True, after=0)
-    put(s, x + Inches(0.3), Inches(4.78), hw - Inches(0.6), Inches(1.0),
+    put(s, x + Inches(0.3), Inches(4.78), hw - Inches(0.6), Inches(0.7),
         body, size=10.5, color=GREY, after=0)
 footer(s, 4)
 
@@ -307,9 +310,9 @@ put(s, MARGIN, Inches(4.78), SW - 2 * MARGIN, Inches(0.3),
 
 cw3 = Inches(3.78)
 for i, (t, d) in enumerate([
-    ("Pure", "Takes \"now\" as a parameter, never reads the clock itself"),
-    ("Testable", "30 tests in 100 ms with no database and no web server"),
-    ("Complete", "Returns every broken rule, not the first one it finds"),
+    ("Pure", "Takes \"now\" as a parameter, never reads the clock"),
+    ("Testable", "30 tests in 100 ms with no database, no server"),
+    ("Complete", "Returns every broken rule, not the first one"),
 ]):
     x = MARGIN + i * (cw3 + Inches(0.2))
     box(s, x, Inches(5.22), cw3, Inches(1.15), fill=WHITE, line=RULE, radius=0.05)
@@ -317,7 +320,13 @@ for i, (t, d) in enumerate([
     put(s, x + Inches(0.26), Inches(5.7), cw3 - Inches(0.5), Inches(0.6), d, size=9.5, color=GREY, after=0)
 footer(s, 5)
 
-# ============================================================ 6 — screens
+# ============================================== 6-9 — the four UML views
+use_case_slide(prs, 6)
+class_slide(prs, 7)
+activity_slide(prs, 8)
+sequence_slide(prs, 9)
+
+# ============================================================ 10 — screens
 s = prs.slides.add_slide(BLANK)
 header(s, "The product", "Real screenshots from the running app")
 
@@ -333,7 +342,7 @@ cx = MARGIN
 cwid = Inches(3.78)
 for path, title, sub in shots:
     full = os.path.join(ROOT, path)
-    box(s, cx, Inches(1.72), cwid, Inches(3.75), fill=WHITE, line=RULE, radius=0.03)
+    box(s, cx, Inches(1.72), cwid, Inches(3.5), fill=WHITE, line=RULE, radius=0.03)
     if os.path.exists(full):
         pic = s.shapes.add_picture(full, cx + Inches(0.1), Inches(1.82), width=cwid - Inches(0.2))
         cap = Inches(2.45)
@@ -352,9 +361,9 @@ put(s, MARGIN, Inches(5.72), SW - 2 * MARGIN, Inches(0.7), [
     ("1366 px for the reception desk, 360 px for a phone, with no horizontal scrolling.",
      {"size": 12, "color": GREY}),
 ])
-footer(s, 6)
+footer(s, 10)
 
-# ============================================================ 7 — security
+# ============================================================ 11 — security
 s = prs.slides.add_slide(BLANK)
 header(s, "Security", "What is protected, and what is still open")
 
@@ -393,9 +402,9 @@ put(s, MARGIN, Inches(5.3), SW - 2 * MARGIN, Inches(1.1), [
     ("There is no scheduled backup of the clinic database yet. That is more dangerous "
      "than every item on the right.", {"size": 12.5, "color": GREY}),
 ])
-footer(s, 7)
+footer(s, 11)
 
-# ============================================================ 8 — testing
+# ============================================================ 12 — testing
 s = prs.slides.add_slide(BLANK)
 header(s, "Testing", "30 tests that need no database")
 
@@ -431,9 +440,9 @@ put(s, MARGIN, Inches(5.05), SW - 2 * MARGIN, Inches(1.2), [
     ("Known gap: controllers and views are not covered. That needs "
      "WebApplicationFactory with LocalDB — scheduled for Sprint 4.", {"size": 12, "color": GREY}),
 ])
-footer(s, 8)
+footer(s, 12)
 
-# ============================================================ 9 — agile
+# ============================================================ 13 — process
 s = prs.slides.add_slide(BLANK)
 header(s, "Process", "Four sprints, twelve stories, one failed decision")
 
@@ -458,7 +467,7 @@ for code, goal, delivers, color, status in sprints:
     y += Inches(1.0)
 
 rx = MARGIN + Inches(8.75)
-box(s, rx, Inches(1.72), Inches(2.95), Inches(3.85), fill=AMBER_BG, line=RGBColor(0xF0, 0xDB, 0xBB), radius=0.05)
+box(s, rx, Inches(1.72), Inches(2.95), Inches(3.3), fill=AMBER_BG, line=RGBColor(0xF0, 0xDB, 0xBB), radius=0.05)
 put(s, rx + Inches(0.26), Inches(1.88), Inches(2.45), Inches(0.3),
     "From the retrospective", size=11, color=AMBER, bold=True, after=0)
 put(s, rx + Inches(0.26), Inches(2.3), Inches(2.45), Inches(3.0), [
@@ -475,9 +484,12 @@ put(s, rx + Inches(0.26), Inches(2.3), Inches(2.45), Inches(3.0), [
 put(s, MARGIN, Inches(6.0), Inches(8.35), Inches(0.4),
     "Roughly 20 points per sprint · every story carries testable acceptance criteria",
     size=11, color=GREY)
-footer(s, 9)
+footer(s, 13)
 
-# ============================================================ 10 — demo
+# ============================================================ 14 — agile evidence
+agile_evidence_slide(prs, 14)
+
+# ============================================================ 15 — demo
 s = prs.slides.add_slide(BLANK)
 box(s, 0, 0, SW, SH, fill=NAVY)
 put(s, MARGIN, Inches(0.72), Inches(8), Inches(0.3),
@@ -510,8 +522,8 @@ for i, (n, action, expect) in enumerate(steps):
     put(s, x + Inches(0.55), y + Inches(0.33), Inches(5.3), Inches(0.34),
         expect, size=10.5, color=SKY, after=0)
 
-box(s, MARGIN, Inches(6.25), SW - 2 * MARGIN, Inches(0.02), fill=RGBColor(0x27, 0x44, 0x63))
-put(s, MARGIN, Inches(6.45), SW - 2 * MARGIN, Inches(0.4),
+box(s, MARGIN, Inches(5.95), SW - 2 * MARGIN, Inches(0.02), fill=RGBColor(0x27, 0x44, 0x63))
+put(s, MARGIN, Inches(6.15), SW - 2 * MARGIN, Inches(0.4),
     "Everything runs from one folder: double-click RUN.cmd.",
     size=12, color=RGBColor(0xC7, 0xD9, 0xEE), after=0)
 

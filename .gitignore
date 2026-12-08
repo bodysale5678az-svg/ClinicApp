@@ -25,3 +25,7 @@ Thumbs.db
 
 # Launcher log written by RUN.cmd — machine-specific paths, never commit
 run.log
+
+# Python scratch
+__pycache__/
+*.pyc

@@ -67,10 +67,12 @@ That is the point of NFR-01: nothing that decides a booking needs a database.
 | `hospital.Tests/` | xUnit. 30 tests over the rules. No database, no web server |
 | `docs/requirements/SRS.md` | FR-01 … FR-39, NFR-01 … NFR-12, traceability, risks |
 | `docs/agile/PLAN.md` | Epics, user stories with acceptance criteria, 4 sprints, tasks, estimates, retrospective |
-| `docs/uml/` | Use case, class, activity, sequence (Mermaid, render on GitHub) |
+| `docs/agile/SPRINT-1-REVIEW.md` | What was demoed, what was accepted, what carried over |
+| `docs/agile/SPRINT-1-RETRO.md` | What went well, what did not, five actions with owners |
+| `docs/uml/` | Use case, class, activity, sequence — `.md` source **and** rendered `.png` |
 | `docs/testing/test-cases.md` | The automated suite mapped to FRs, plus 40 manual cases with sign-off columns |
 | `docs/SECURITY.md` | Honest inventory of what is right and what is not yet |
-| `docs/presentation/SLIDES.md` | 10-slide final presentation with demo script and anticipated questions |
+| `docs/presentation/ClinicApp.pptx` | The 15-slide final deck (built by `tools/build_pptx.py`) |
 | `tools/capture-docs.mjs` | Regenerates the screenshots in `docs/agile/screenshots/` |
 
 ## Screenshots

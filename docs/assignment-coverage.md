@@ -9,13 +9,14 @@ The assignment asks for a specific set of deliverables. This table says where ea
 | **Non-functional requirements** | 12, each with a measurement | `docs/requirements/SRS.md` §5 | NFR-01 … NFR-12 |
 | **User stories** | 12 stories, each with acceptance criteria | `docs/agile/PLAN.md` §2 | "As a … I want … so that", criteria as checkboxes |
 | **Agile methodology** | 4 sprints × 1 week, velocity, retrospectives | `docs/agile/PLAN.md` §3, §5 | Sprint goal, backlog, tasks with estimates, demo script, retro incl. a failed decision |
+| **Agile evidence** | Sprint review and retrospective, burndown, delivered points | `docs/agile/SPRINT-1-REVIEW.md`, `docs/agile/SPRINT-1-RETRO.md`, `docs/uml/png/agile-evidence.png` | accepted/not-accepted table, metrics, 5 retrospective actions with owners |
 | **Tasks** | 6 tasks for Sprint 1 with owner and estimate | `docs/agile/PLAN.md` §3 | table with hours |
 | **Milestones** | Sprint exit criteria | `docs/agile/PLAN.md` §3 "DoD" rows | build 0 warnings, tests green, manual TCs signed |
 | **Deliverables** | What ships each sprint | `docs/agile/PLAN.md` §3 "Deliverables" rows | per sprint |
-| **UML — Use Case** | Actors, system boundary, «include», preconditions | `docs/uml/use-case.md` | 2 use case descriptions with alternate flows |
-| **UML — Class** | 7 persisted classes + Identity + services, multiplicities, delete rules | `docs/uml/class-diagram.md` | design-decision table |
-| **UML — Activity** | Booking flow with every decision branch and the error loop | `docs/uml/activity.md` | loop is bounded by the user |
-| **UML — Sequence** | 3 conversations: booking, cancellation, login | `docs/uml/sequence.md` | the ownership-filter line is called out |
+| **UML — Use Case** | Actors, system boundary, «include», preconditions | `docs/uml/png/use-case.png` + source in `docs/uml/use-case.md` | rendered image, and slide 6 |
+| **UML — Class** | 7 persisted classes + Identity + services, multiplicities, delete rules | `docs/uml/png/class-diagram.png` + `class-diagram.md` | rendered image, and slide 7 |
+| **UML — Activity** | Booking flow with every decision branch and the error loop | `docs/uml/png/activity.png` + `activity.md` | rendered image, and slide 8 |
+| **UML — Sequence** | 3 conversations: booking, cancellation, login | `docs/uml/png/sequence.png` + `sequence.md` | rendered image, and slide 9 |
 | **Implementation** | Working app, three roles, Arabic RTL | `hospital/` | `dotnet run` → `http://localhost:5177` |
 | **Framework + database** | ASP.NET Core MVC, EF Core, SQL Server | `hospital/*.csproj`, `Migrations/` | one migration, seven tables |
 | **Version control** | git history, branch rules, commit convention | `.git`, `CONTRIBUTING.md` | branch naming, conventional commits, PR checklist |
